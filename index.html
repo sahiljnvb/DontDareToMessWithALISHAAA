@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alisha's Daily Goals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Alisha Bano</h1>
+            <p class="subtitle">Final Year Nursing Student</p>
+            <p class="hospital">Tata Main Hospital</p>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <main>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <p class="progress-text" id="progressText">0% Completed</p>
+            </div>
+
+            <div class="todo-list">
+                <!-- Snacks -->
+                <div class="task-category">
+                    <div class="task-header">
+                        <input type="checkbox" id="snacks" class="main-checkbox">
+                        <label for="snacks">Snacks</label>
+                    </div>
+                </div>
+
+                <!-- Evening Rest -->
+                <div class="task-category">
+                    <div class="task-header">
+                        <input type="checkbox" id="eveningRest" class="main-checkbox">
+                        <label for="eveningRest">Evening Rest</label>
+                    </div>
+                </div>
+
+                <!-- Self Study 1 -->
+                <div class="task-category">
+                    <div class="task-header">
+                        <span class="category-title">Self Study 1</span>
+                    </div>
+                    <div class="sub-tasks">
+                        <div class="sub-task">
+                            <input type="checkbox" id="study1_mental" class="sub-checkbox" data-parent="study1">
+                            <label for="study1_mental">Mental Health</label>
+                        </div>
+                        <div class="sub-task">
+                            <input type="checkbox" id="study1_child" class="sub-checkbox" data-parent="study1">
+                            <label for="study1_child">Child Health</label>
+                        </div>
+                        <div class="sub-task">
+                            <input type="checkbox" id="study1_nursing" class="sub-checkbox" data-parent="study1">
+                            <label for="study1_nursing">Nursing Management</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Self Study 2 -->
+                <div class="task-category">
+                    <div class="task-header">
+                        <span class="category-title">Self Study 2</span>
+                    </div>
+                    <div class="sub-tasks">
+                        <div class="sub-task">
+                            <input type="checkbox" id="study2_mental" class="sub-checkbox" data-parent="study2">
+                            <label for="study2_mental">Mental Health</label>
+                        </div>
+                        <div class="sub-task">
+                            <input type="checkbox" id="study2_child" class="sub-checkbox" data-parent="study2">
+                            <label for="study2_child">Child Health</label>
+                        </div>
+                        <div class="sub-task">
+                            <input type="checkbox" id="study2_nursing" class="sub-checkbox" data-parent="study2">
+                            <label for="study2_nursing">Nursing Management</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="historyBtn" class="btn secondary">View History</button>
+                <button id="exportBtn" class="btn primary">Export to Excel</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>History</h2>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
